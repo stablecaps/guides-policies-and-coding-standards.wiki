@@ -15,7 +15,7 @@ function Log($content) {
 }
 ```
 
-It is preferred over using plain `Write-Host` as it reduces the parsing effort for people as well. 
+`Log` is preferred over using plain `Write-Host` as it reduces the mental parsing effort required to read the code. 
 
 Variables should be logged in the following format because it is the most direct way to find the line of code that is throwing the error.
 
@@ -39,7 +39,7 @@ Log "env:subscription = $env:tenantId"
 Log "Managed Application Definition Name: $(serviceCatalogDefinitionName)"
 ```
 
-The reader has to mentally map `Managed Application Definition Name == serviceCatalogDefinitionName` & remember that forever. The good ways listed above are more direct and easier to debug.
+The reader has to mentally map `Managed Application Definition Name == serviceCatalogDefinitionName` and remember that forever. The good ways listed above are more direct and easier to debug.
 
 #### Better:
 
@@ -127,8 +127,8 @@ Variable proliferation is a phenomenon in which values are reassigned from one v
 #### Bad:
 ```
 ### Input parameter
-- name: preBuiltInfra
-  displayName: "Attach to any arbritrary Infra RG that has been previously created"
+- name: preBuiltInfra # <------!!!!!
+  displayName: "Attach to any arbitrary Infra RG that has been previously created"
   type: string
   default: TAM-PRO-WESTEUROPE-INTER-MAIN
 
@@ -155,7 +155,7 @@ echo "##vso[task.setvariable variable=infraResourceGroupName]${RESOURCE_GROUP_NA
   <--snipped--->
 
 ### Then the powershell script might do yet another reasignment
-$rg = $ResourceGroupName
+$rg = $ResourceGroupName # <------!!!!!
 ```
 
 So in the above example, the prebuilt core underwent the following transmutations:
@@ -210,7 +210,7 @@ variables:
     }
   ### <--snipped--->
 ```
-Note that $$(godMode) has double dollar signs because ADO returns booleans as true/false strings and adding a `$` converts it correctly into $true/$false booleans.
+(Note that $$(godMode) has double dollar signs because ADO returns booleans as true/false strings and adding a `$` converts it correctly into $true/$false booleans.)
 
 
 To refer to global variables from within script blocks, do not use parameters.
