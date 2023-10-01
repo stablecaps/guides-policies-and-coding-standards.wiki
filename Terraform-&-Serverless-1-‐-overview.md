@@ -9,7 +9,7 @@ A company allows their users to upload pictures to an S3 bucket. These pictures 
 
 ![Brief](https://github.com/stablecaps/terraform_and_serverless_demo/blob/master/docs/image_structure.png)
 
-**2 Step2:**
+**2. Step2:**
 To extend this further, we have two users User A and User B. Create IAM users with the following access:
 * User A can Read/Write to Bucket A
 * User B can Read from Bucket B
