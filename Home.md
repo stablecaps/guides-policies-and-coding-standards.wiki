@@ -1,3 +1,3 @@
-# Welcome to Stablecaps Guides, Policies and Coding Standards Wiki!
+# Stablecaps: Guides, Policies and Coding Standards
 
 Please see sidebar for contents
