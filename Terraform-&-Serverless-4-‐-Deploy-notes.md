@@ -1,5 +1,5 @@
 ## Deployment notes
-As S3 buckets must be unique, a random string is used so that multiple people can run the deployment in their own environments at any given time without error.
+As S3 buckets must be globally unique, a random string is used so that multiple people can run the deployment in their own environments at any given time without error.
 
 
 ## Practical Usage
