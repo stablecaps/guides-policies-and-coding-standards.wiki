@@ -51,7 +51,7 @@ The directory structure in this project co-locates the infrastructure code with 
 2. myCompany-test-infra (contains only terraform code)
 
 **Pros and cons of co-location method:**
-The primary benefit of co-location of the terraform code within a Serverless project is the ostensible ease of deploying the compressed Serverless zip file from a single directory. [ See ./xxx_pipeline_create.sh](./xxx_pipeline_create.sh). This makes sense in the context of this example project because there is a requirement to share an uncomplicated code base.
+The primary benefit of co-location of the terraform code within a Serverless project is the ostensible ease of deploying the compressed Serverless zip file from a single directory. [ See ./xxx_pipeline_create.sh](https://github.com/stablecaps/terraform_and_serverless_demo/blob/master/xxx_pipeline_create.sh). This makes sense in the context of this example project because there is a requirement to share an uncomplicated code base.
 
 ```
 .
