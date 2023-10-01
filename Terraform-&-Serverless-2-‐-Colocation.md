@@ -60,3 +60,28 @@ The primary benefit of co-location of the terraform code within a Serverless pro
     ├── Terraform_v1 (terraform repo)
     └── Terraform_v2 (terraform repo)
 ```
+
+However, if a build server was available, we can escape monorepo-centric notions imposed by the co-location method because commands can be run outside of the context/restrictions of a single monorepo/folder. e.g:
+
+```bash
+.
+└── build_agent_dir
+    ├── myCompany-test  (code repo)
+        ├── Serverless
+        └── exif-ripper
+            ├── config
+            └── test_images
+
+
+### Note infra repo is accessible at another location on the same build server
+.
+└── /opt/all_terraform_consumers
+    └── myCompany-test-infra (terraform repo)
+         └── terraform_v1
+
+```
+
+
+There are several benefits in maintaining the infrastructure code in a separate repo:
+1. Increased DevOps agility: Application code is subject to a lengthy build & test process during which an artifact is typically created before it can be deployed. If the Terraform code is tightly coupled to the app code via co-location, then even trivial IaC changes such as changing a tag will result in a long delay before (re)deployment can occur. This is almost always unacceptable.
+2. Dev code repos generally have a more complicated git [branching strategy/structure](https://www.flagship.io/git-branching-strategies/). e.g. GitFlow typically has master, develop, feature, release and hotfix branches. Such complexity is usually unsuitable for terraform IaC which typically only requires master and feature branches because terraform IaC can be designed to consume remote modules. As each remote module inhabits it's own git repo, terraform consumers can be [pinned](https://www.terraform.io/language/modules/sources#selecting-a-revision) against any tagged commit in the modules's master branch; or even be pinned against another branch or indeed, any arbitrary commit hash.
