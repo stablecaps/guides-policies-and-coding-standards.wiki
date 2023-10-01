@@ -12,11 +12,11 @@ To extend this further, we have two users User A and User B. Create IAM users wi
 
 ## Solution Overview
 
-![Exif-ripper architecture](docs/exif_ripper.drawio.png)
+![Exif-ripper architecture](https://github.com/stablecaps/terraform_and_serverless_demo/blob/master/docs/exif_ripper.drawio.png)
 
 A natural solution for this problem is to use AWS lambda because this service provides the ability to monitor an S3 bucket and trigger event based messages that can be sent to any arbitrary downstream image processor. Indeed, a whole pipeline of lambda functions can used in the "chain of responsibility pattern" if desired.
 
-![Chain of responsibility](docs/Chained-Microservices-Design-Pattern.png)
+![Chain of responsibility](https://github.com/stablecaps/terraform_and_serverless_demo/blob/master/docs/Chained-Microservices-Design-Pattern.png)
 
 Given the limited time to accomplish this task, a benefit of using Serverless is that it is trivial to set up monitoring on a bucket for pushed images because the framework creates the monitoring lambda for us in a few lines of code. When the following code is added to the Serverless.yml file, the monitoring lambda pushes an [event](https://www.Serverless.com/framework/docs/providers/aws/events/s3) to the custom exif-ripper lambda when a file with the suffix of `.jpg` and a S3 key prefix of `incoming/` is created in the bucket called `mysource-bucket`.
 
