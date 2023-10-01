@@ -1,4 +1,4 @@
-# Standards & Coding Guidelines for Azure DevOps Pipelines
+# Standards & Coding Guidelines for Azure DevOps Pipelines - part 1
 
 This article specifies coding guidelines that ease troubleshooting of Azure Pipeline definitions by making them:
 
