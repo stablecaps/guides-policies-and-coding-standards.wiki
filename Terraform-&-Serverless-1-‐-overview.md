@@ -62,18 +62,3 @@ Further reading:
 
 ### Serverless Function Overview
 Exif-Ripper is a Serverless application that creates an event triggering lambda that monitors a source S3 bucket for the upload of jpg files. When this occurs, an AWS event invokes another (Python3) lambda function that strips the exif data from the jpg and writes the "sanitised" jpg to a destination bucket. This lambda function also reads & processes the image directly in memory, and thus does not incur write time-penalties by writing the file to scratch.
-
-#### The Serverless.yml does the following:
-See `Serverless/exif-ripper/Serverless.yml`
-1. Uses the Serverless deployment bucket created by Terraform
-2. Fetches ssm variables that have previously been pushed by the Terraform code: (source and destination buckets)
-3. Creates the trigger on the source bucket
-4. Creates the lambda function (using buckets created by Terraform)
-
-```
-.
-└── Serverless
-    └── exif-ripper
-        ├── config
-        └── test_images
-```
