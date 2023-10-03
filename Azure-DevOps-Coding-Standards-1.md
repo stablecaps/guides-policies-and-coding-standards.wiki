@@ -1,30 +1,5 @@
 # Standards & Coding Guidelines for Azure DevOps Pipelines - part 1
 
-- [Standards & Coding Guidelines for Azure DevOps Pipelines - part 1](#standards---coding-guidelines-for-azure-devops-pipelines---part-1)
-  * [1. Logging operations and variables](#1-logging-operations-and-variables)
-      - [Good:](#good-)
-      - [Bad:](#bad-)
-      - [Better:](#better-)
-  * [2. Log, Log, Log, Log, Log, Log, Log, Log, Log, Log, Log!!!!!!](#2-log--log--log--log--log--log--log--log--log--log--log------)
-      - [Bad:](#bad--1)
-      - [Good:](#good--1)
-  * [3. Use an external script file vs the inline script option](#3-use-an-external-script-file-vs-the-inline-script-option)
-  * [4. AVOID VARIABLE PROLIFERATION AT ALL COSTS!!!!!](#4-avoid-variable-proliferation-at-all-costs-----)
-      - [Bad:](#bad--2)
-  * [5. Convert parameters to global variables ASAP](#5-convert-parameters-to-global-variables-asap)
-      - [Good:](#good--2)
-      - [A task using above variables](#a-task-using-above-variables)
-      - [Bad:](#bad--3)
-    + [Good:](#good--3)
-  * [6. Prefer multiline over single line for long arguments list and comments](#6-prefer-multiline-over-single-line-for-long-arguments-list-and-comments)
-      - [Bad:](#bad--4)
-      - [Good:](#good--4)
-  * [7. Avoid silent failures when running Azure CLI commands](#7-avoid-silent-failures-when-running-azure-cli-commands)
-      - [Good:](#good--5)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-
 This article specifies coding guidelines that ease troubleshooting of Azure Pipeline definitions by making them:
 
 1. Stable - by reducing hard-to-catch-bugs 
